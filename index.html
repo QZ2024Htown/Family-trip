@@ -25,16 +25,41 @@
     header {
       background: var(--primary);
       color: #fff;
-      padding: 28px 20px;
+      padding: 26px 20px 36px;
       text-align: center;
     }
     header h1 { font-size: 1.6rem; margin-bottom: 6px; }
     header p { font-size: 0.95rem; opacity: 0.85; }
     .container {
-      max-width: 900px;
-      margin: -18px auto 0;
+      max-width: 920px;
+      margin: -22px auto 0;
       padding: 0 16px;
     }
+    /* 主分頁導覽列 */
+    .main-nav {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .nav-btn {
+      flex: 1;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 10px;
+      background: #e2e8f0;
+      color: var(--primary);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+      transition: all 0.2s;
+    }
+    .nav-btn.active {
+      background: var(--accent);
+      color: #fff;
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
     .card {
       background: var(--card);
       border-radius: 12px;
@@ -73,29 +98,120 @@
     }
     .badge-in { background: #e6f4ea; color: #1e7e34; }
     .badge-out { background: #fce8e6; color: #c5221f; }
-    /* 篩選按鈕 */
-    .tabs {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
+    /* 地圖容器 */
+    .map-container {
+      position: relative;
+      width: 100%;
+      height: 500px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #eef2f5;
     }
-    .tab-btn {
-      padding: 6px 14px;
-      border: 1px solid var(--primary);
-      background: #fff;
-      color: var(--primary);
-      border-radius: 20px;
-      cursor: pointer;
-      font-size: 0.88rem;
-      transition: all 0.2s;
+    .map-container iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
     }
-    .tab-btn.active, .tab-btn:hover {
-      background: var(--primary);
-      color: #fff;
+    .tip {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 10px;
     }
-    .event-item {
-      padding: 12px;
-      border-left: 3px solid var(--accent);
-      background
-      
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>2027 過年日本行程總覽</h1>
+    <p>家人航班資訊・東京餐廳互動地圖</p>
+  </header>
+
+  <div class="container">
+
+    <!-- 頂部雙分頁切換按鈕 -->
+    <nav class="main-nav">
+      <button class="nav-btn active" onclick="switchTab('flights', this)">✈️ 班機資訊</button>
+      <button class="nav-btn" onclick="switchTab('restaurants', this)">📍 餐廳地圖</button>
+    </nav>
+
+    <!-- 分頁一：班機資訊 -->
+    <div id="flights" class="tab-panel active">
+      <section class="card">
+        <h2>家人抵達與離開時間</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>成員</th>
+                <th>狀態</th>
+                <th>日期</th>
+                <th>班機 / 航線</th>
+                <th>時間</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Ben</td>
+                <td><span class="badge badge-in">抵達日本</span></td>
+                <td>2027/02/02</td>
+                <td>星宇 JX 804 (TPE → NRT)</td>
+                <td>15:00 → 19:00</td>
+              </tr>
+              <tr>
+                <td>Ben</td>
+                <td><span class="badge badge-out">離開日本</span></td>
+                <td>2027/02/04</td>
+                <td>日航 JL 43 (HND → LHR)</td>
+                <td>09:50 → 15:15</td>
+              </tr>
+              <tr>
+                <td>家人 A（可修改）</td>
+                <td><span class="badge badge-in">抵達日本</span></td>
+                <td>2027/02/02</td>
+                <td>班機編號 (TPE → HND)</td>
+                <td>--:-- → --:--</td>
+              </tr>
+              <tr>
+                <td>家人 A（可修改）</td>
+                <td><span class="badge badge-out">離開日本</span></td>
+                <td>2027/02/06</td>
+                <td>班機編號 (HND → TPE)</td>
+                <td>--:-- → --:--</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- 分頁二：餐廳與地圖 -->
+    <div id="restaurants" class="tab-panel">
+      <section class="card">
+        <h2>Pocket Concierge 東京餐廳地圖</h2>
+        <div class="map-container">
+          <!-- 把下方 YOUR_MAP_ID_HERE 換成你的 Google My Maps 嵌入網址 ID -->
+          <iframe
+            src="https://www.google.com/maps/d/embed?mid=YOUR_MAP_ID_HERE&ehbc=2E312F"
+            loading="lazy">
+          </iframe>
+        </div>
+        <p class="tip">
+          提示：匯入 CSV 到 Google My Maps 後，記得將地圖權限設為「知道連結的使用者皆可查看」，再從「嵌入我的網站」複製 <code>src</code> 網址貼上即可顯示。
+        </p>
+      </section>
+    </div>
+
+  </div>
+
+  <script>
+    function switchTab(tabId, btn) {
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(tabId).classList.add('active');
+    }
+  </script>
+
+</body>
+</html>
