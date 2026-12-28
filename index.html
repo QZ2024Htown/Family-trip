@@ -196,4 +196,35 @@
       </section>
     </div>
 
-    <!-- 分頁
+    <!-- 分頁二：餐廳與地圖 -->
+    <div id="restaurants" class="tab-panel">
+      <section class="card">
+        <h2>Pocket Concierge 東京餐廳地圖</h2>
+        <div class="map-container">
+          <iframe
+            src="https://www.google.com/maps/d/embed?mid=1_6XUZR02u_ffGX_-N2szwzrP0KlGaDU&ehbc=2E312F"
+            loading="lazy">
+          </iframe>
+        </div>
+        <a class="map-link-btn" href="https://www.google.com/maps/d/viewer?mid=1_6XUZR02u_ffGX_-N2szwzrP0KlGaDU" target="_blank" rel="noopener">
+          在 Google 地圖中開啟全螢幕 ↗
+        </a>
+        <p class="tip">
+          手機上點擊「在 Google 地圖中開啟全螢幕」會更方便縮放查詢與直接導航。
+        </p>
+      </section>
+    </div>
+
+  </div>
+
+  <script>
+    function switchTab(tabId, btn) {
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(tabId).classList.add('active');
+    }
+  </script>
+
+</body>
+</html>
